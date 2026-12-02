@@ -1,7 +1,7 @@
 import{mkdirSync,readdirSync,readFileSync,writeFileSync}from'node:fs'
 import{join}from'node:path'
 const E={};['#DIV/0!','#VALUE!','#REF!','#NAME?','#N/A','#NUM!','#CIRC!'].forEach(c=>E[c]={e:c})
-const isE=v=>!!v&&v.e!==undefined
+const isE=v=>v!==null&&typeof v=='object'&&v.e!==undefined
 const fin=x=>Number.isFinite(x)?x:E['#NUM!']
 const NT=n=>n===0?'0':String(Number(n.toPrecision(15)))
 const toNum=v=>{const m=/^\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*(%?)\s*$/.exec(v);return typeof v==='number'?v:v===null?0:isE(v)?v:v===!0||v===!1?v?1:0:m?Number(m[1])/(m[2]?100:1):E['#VALUE!']}
@@ -23,7 +23,7 @@ else if(m[4]!=null)T.push(['w',m[4].toUpperCase()]);
 else T.push(m[5])}
 const at=()=>T[j];
 const Bn=(o,f)=>()=>{let a=f();for(;;){const x=at();if(o.includes(x)){j++;a=['b',x,a,f()]}else return a}};
-const S=()=>{const x=at();return typeof x=='string'&&(x=='-'||x=='+')?(j++,['n',x,S()]):pr()};
+const S=()=>{const x=at();return (x=='-'||x=='+')?(j++,['n',x,S()]):pr()};
 const Pc=()=>{let a=S();for(;;){const x=at();if(x=='%'){j++;a=['p',a]}else return a}};
 function pr(){const x=at();
 if(x=='('){j++;const a=C();if(at()==')')j++;return a}
